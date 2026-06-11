@@ -1,6 +1,7 @@
 "use client";
+import { useState } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 const HeroCanvas = dynamic(() => import("./HeroCanvas"), { ssr: false });
@@ -24,6 +25,8 @@ const roles = [
 ];
 
 export default function Hero() {
+  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
+
   return (
     <section
       id="hero"
@@ -212,9 +215,12 @@ export default function Hero() {
             <div className="absolute -inset-8 border border-white/5 rounded-full rotate-12" />
 
             
-            <div className="relative h-full w-full overflow-hidden bg-[var(--card-bg)] border border-[var(--border)] rounded-full shadow-[0_0_50px_rgba(0,0,0,0.2)]">
+            <div 
+              className="relative h-full w-full overflow-hidden bg-[var(--card-bg)] border border-[var(--border)] rounded-full shadow-[0_0_50px_rgba(0,0,0,0.2)] cursor-pointer"
+              onClick={() => setIsPhotoModalOpen(true)}
+            >
               <Image 
-                src="/my pic/relight.png" 
+                src="/me/relight.png" 
                 alt="Anudeep Reddy" 
                 fill
                 className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110"
@@ -231,6 +237,44 @@ export default function Hero() {
           </div>
         </motion.div>
       </div>
+
+      {/* Full Screen Photo Modal */}
+      <AnimatePresence>
+        {isPhotoModalOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsPhotoModalOpen(false)}
+              className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
+            >
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.9, opacity: 0 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                className="relative w-full h-full max-w-5xl max-h-[80vh] rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Image
+                  src="/me/relight.png"
+                  alt="Anudeep Reddy Full Screen"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+                <button
+                  onClick={() => setIsPhotoModalOpen(false)}
+                  className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full bg-black/50 border border-white/10 text-white hover:bg-[var(--accent)] transition-all z-50"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </motion.div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Scroll indicator */}
       <motion.div

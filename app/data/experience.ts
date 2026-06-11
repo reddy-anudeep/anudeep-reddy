@@ -36,7 +36,7 @@ export const experiences: Experience[] = [
       "Collaborated across distributed teams using MURAL for agile workflow planning and design."
     ],
     stack: ["Java", "Spring Boot", "DevOps", "Jenkins", "Regression Suite", "MURAL"],
-    certificateUrl: "/btech memo.pdf"
+    certificateUrl: "/btech-memo.pdf"
   },
   {
     id: "EXP_02",
@@ -53,7 +53,7 @@ export const experiences: Experience[] = [
       "Gained hands-on expertise in deep learning, computer vision, and neural network modeling for real-world applications."
     ],
     stack: ["Deep Learning", "CNN", "TensorFlow", "Keras", "Machine Learning", "Neural Networks"],
-    certificateUrl: "/DLRL certificate.pdf"
+    certificateUrl: "/DLRL-certificate.pdf"
   }
 ];
 
@@ -66,7 +66,7 @@ export const educations: Education[] = [
     location: "Hyderabad, India",
     grade: "Relevant Coursework: Algorithms, Data Structures, Software Development, Statistical Pattern Recognition",
     skills: ["HTML5", "Computer Science", "C (Programming Language)", "Cascading Style Sheets (CSS)", "Python (Programming Language)", "Team Leadership", "Computer Science Education"],
-    certificateUrl: "/btech memo.pdf"
+    certificateUrl: "/btech-memo.pdf"
   },
   {
     id: "EDU_02",
@@ -75,7 +75,7 @@ export const educations: Education[] = [
     period: "2022",
     location: "Hyderabad, India",
     grade: "Percentage: 95.9%",
-    certificateUrl: "/12th memo.pdf"
+    certificateUrl: "/12th-memo.pdf"
   },
   {
     id: "EDU_03",
@@ -84,6 +84,6 @@ export const educations: Education[] = [
     period: "2020",
     location: "Hyderabad, India",
     grade: "Percentage: 80%",
-    certificateUrl: "/10th memo.pdf"
+    certificateUrl: "/10th-memo.pdf"
   }
 ];
